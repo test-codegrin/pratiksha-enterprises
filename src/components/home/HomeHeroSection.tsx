@@ -62,10 +62,10 @@ export default function HomeHeroSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full max-w-full h-[calc(100vh-80px)] min-h-[640px] overflow-hidden overflow-x-hidden"
+      className="relative w-full max-w-full h-auto min-h-0 sm:h-[calc(100vh-80px)] sm:min-h-[640px] overflow-hidden overflow-x-hidden"
     >
       {/* 1. PHOTOREALISTIC BACKGROUND IMAGE & GRADIENTS */}
-      <div className="absolute inset-0 z-0 overflow-hidden w-full max-w-full">
+      <div className="hidden sm:block absolute inset-0 z-0 overflow-hidden w-full max-w-full">
         {/* Mobile Background Image (< 768px): Dedicated vertical portrait mobile asset */}
         <div className="block md:hidden absolute inset-0 w-full">
           <Image
@@ -167,6 +167,35 @@ export default function HomeHeroSection() {
           </Reveal>
         </div>
       </div>
+      {/* Keep the complete widescreen scene and its overlays together on mobile. */}
+      <div className="relative mt-6 aspect-[2/1] w-full overflow-hidden sm:hidden">
+        <Image
+          src="/home/Hero-Backgrond.png"
+          alt="Transmission towers and industrial factory with an underground earthing system"
+          fill
+          priority
+          sizes="100vw"
+          className="object-fill"
+        />
+        <Image
+          src="/electron-pass.gif"
+          alt="Underground electricity earthing animation"
+          fill
+          unoptimized
+          sizes="100vw"
+          className="object-fill pointer-events-none"
+        />
+        <div className="absolute left-[27.92%] top-[52.5%] h-[47%] w-[12%] -translate-x-1/2">
+          <Image
+            src="/home/herosection-road.png"
+            alt="Copper Earthing Electrode"
+            fill
+            sizes="12vw"
+            className="object-contain object-top"
+          />
+        </div>
+      </div>
+
     </section>
   );
 }
